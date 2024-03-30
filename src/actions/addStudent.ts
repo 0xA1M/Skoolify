@@ -5,10 +5,10 @@ import { isObjectInArray } from "./checkExistence";
 export async function Add_Student(data:any){
    await dbConnect();
 
-    const is_exist=await Student.findOne(data)
+    const is_exist=await Student.find(data)
     const is_inRequestList= await isObjectInArray(data)
 
-  if(!is_exist && !is_inRequestList)
+  if(is_exist.length!=0 && !is_inRequestList)
  {
   const newStudent= await new Student(data);
   await newStudent.save();
@@ -17,9 +17,11 @@ export async function Add_Student(data:any){
   else
   { 
    let errorMessage = 'Error adding student';
-   if (is_exist) {
+   console.log(is_exist)
+   if (is_exist.length!=0) {
      errorMessage = 'User exists';
    } else{
+    console.log(is_inRequestList)
      errorMessage = 'User in request list';
     }
   
