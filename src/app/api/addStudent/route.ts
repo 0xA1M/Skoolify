@@ -8,11 +8,11 @@ export async function POST(request: Request) {
     const res=await request.json();
     if(res.role=="teacher")
     {
-        response=await Add_Teacher(res.data);
+        response=await Add_Teacher(res);
         
     }
     else{
-        response=await Add_Student(res.data);
+        response=await Add_Student(res);
     }
     if(!response.error)
     {
