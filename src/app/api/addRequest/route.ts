@@ -6,7 +6,6 @@ export async function POST(request: Request) {
     var response:any;
     const res=await request.json();
     response=await Add_Request(res);
-    console.log(response)
     if(!response.error)
     {
         return new Response(JSON.stringify(response), {
