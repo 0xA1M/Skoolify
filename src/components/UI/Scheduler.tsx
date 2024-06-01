@@ -22,8 +22,8 @@ import type { Event } from "@/app/dashboard/timetable/page";
 
 interface Props {
   event: Event;
-  removeAll: boolean;
-  setRemoveAll: Dispatch<SetStateAction<boolean>>;
+  removeAll?: boolean;
+  setRemoveAll?: Dispatch<SetStateAction<boolean>>;
 }
 
 function Scheduler({ event, removeAll, setRemoveAll }: Props) {
@@ -88,7 +88,7 @@ function Scheduler({ event, removeAll, setRemoveAll }: Props) {
         .getAll()
         .map((event) => calendar?.events.remove(event.id));
 
-      setRemoveAll(false);
+      if (setRemoveAll) setRemoveAll(false);
     }
   }, [removeAll, calendar, setRemoveAll]);
 
